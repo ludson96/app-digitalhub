@@ -47,7 +47,7 @@ class CatalogRemoteDataSourceImpl implements CatalogRemoteDataSource {
       'limit': limit,
     };
     if (search != null && search.isNotEmpty) queryParams['search'] = search;
-    if (categoryId != null && categoryId.isNotEmpty) queryParams['categoryId'] = categoryId;
+    if (categoryId != null && categoryId.isNotEmpty) queryParams['categorySlug'] = categoryId;
 
     final response = await _dio.get(ApiEndpoints.products, queryParameters: queryParams);
     if (response.statusCode == 200) {

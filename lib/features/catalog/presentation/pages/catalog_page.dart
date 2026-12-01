@@ -191,12 +191,12 @@ class CatalogPage extends ConsumerWidget {
                           );
                         }
                         final cat = categories[index - 1];
-                        final isSelected = filterState.selectedCategoryId == cat.id;
+                        final isSelected = filterState.selectedCategoryId == cat.slug;
                         return ChoiceChip(
                           label: Text(cat.name),
                           selected: isSelected,
                           onSelected: (_) {
-                            ref.read(catalogFilterProvider.notifier).setCategory(cat.id);
+                            ref.read(catalogFilterProvider.notifier).setCategory(cat.slug);
                           },
                         );
                       },
