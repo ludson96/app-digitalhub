@@ -11,14 +11,28 @@ class CartItemModel extends CartItemEntity {
   });
 
   factory CartItemModel.fromJson(Map<String, dynamic> json) {
+    ProductModel? product;
+    if (json['product'] != null) {
+      product = ProductModel.fromJson(json['product'] as Map<String, dynamic>);
+    } else if (json['productName'] != null || json['unitPrice'] != null) {
+      product = ProductModel(
+        id: json['productId'] as String? ?? '',
+        name: json['productName'] as String? ?? 'Produto Digital',
+        slug: json['slug'] as String? ?? '',
+        description: '',
+        price: json['unitPrice'] as int? ?? 0,
+        imageUrl: json['imageUrl'] as String? ?? '',
+        isActive: true,
+        categoryId: '',
+      );
+    }
+
     return CartItemModel(
-      id: json['id'] as String? ?? '',
+      id: json['id'] as String? ?? json['productId'] as String? ?? '',
       cartId: json['cartId'] as String? ?? '',
       productId: json['productId'] as String? ?? '',
       quantity: json['quantity'] as int? ?? 1,
-      product: json['product'] != null
-          ? ProductModel.fromJson(json['product'] as Map<String, dynamic>)
-          : null,
+      product: product,
     );
   }
 }

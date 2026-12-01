@@ -45,3 +45,10 @@ class GetPaymentStatusUseCase {
 
   Future<String> call(String paymentId) => _repository.getPaymentStatus(paymentId);
 }
+
+class SimulatePaymentUseCase {
+  final OrderRepository _repository;
+  SimulatePaymentUseCase(this._repository);
+
+  Future<void> call(String externalId) => _repository.simulatePaymentApproval(externalId);
+}

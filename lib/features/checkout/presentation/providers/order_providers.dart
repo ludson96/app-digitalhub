@@ -34,6 +34,10 @@ final getPaymentStatusUseCaseProvider = Provider<GetPaymentStatusUseCase>((ref) 
   return GetPaymentStatusUseCase(ref.watch(orderRepositoryProvider));
 });
 
+final simulatePaymentUseCaseProvider = Provider<SimulatePaymentUseCase>((ref) {
+  return SimulatePaymentUseCase(ref.watch(orderRepositoryProvider));
+});
+
 // Lista de Pedidos
 final ordersListProvider = FutureProvider<List<OrderEntity>>((ref) async {
   return ref.watch(getOrdersUseCaseProvider)();

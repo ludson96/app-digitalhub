@@ -52,6 +52,7 @@ class OrderModel extends OrderEntity {
 class PaymentInitiationModel extends PaymentInitiationResult {
   const PaymentInitiationModel({
     required super.paymentId,
+    required super.externalId,
     required super.orderId,
     required super.status,
     required super.method,
@@ -63,11 +64,12 @@ class PaymentInitiationModel extends PaymentInitiationResult {
   factory PaymentInitiationModel.fromJson(Map<String, dynamic> json) {
     return PaymentInitiationModel(
       paymentId: json['paymentId'] as String? ?? json['id'] as String? ?? '',
+      externalId: json['externalId'] as String? ?? '',
       orderId: json['orderId'] as String? ?? '',
       status: json['status'] as String? ?? 'PENDING',
-      method: json['method'] as String? ?? '',
-      pixQrCode: json['pixQrCode'] as String? ?? json['qrCode'] as String?,
-      pixKey: json['pixKey'] as String? ?? json['copyPaste'] as String?,
+      method: json['paymentMethod'] as String? ?? json['method'] as String? ?? '',
+      pixQrCode: json['pixQrCode'] as String? ?? json['qrCode'] as String? ?? json['pixKey'] as String?,
+      pixKey: json['pixKey'] as String? ?? json['copyPaste'] as String? ?? json['pixQrCode'] as String?,
       boletoBarcode: json['barcode'] as String? ?? json['boletoBarcode'] as String?,
     );
   }

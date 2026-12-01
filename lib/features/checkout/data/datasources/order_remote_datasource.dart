@@ -12,6 +12,7 @@ abstract class OrderRemoteDataSource {
     Map<String, dynamic>? cardData,
   });
   Future<String> getPaymentStatus(String paymentId);
+  Future<void> simulatePaymentApproval(String externalId);
 }
 
 class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
@@ -55,8 +56,8 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
   }) async {
     final body = <String, dynamic>{
       'orderId': orderId,
-      'method': method,
-      'cardData': ?cardData,
+      'paymentMethod': method,
+      'creditCard': ?cardData,
     };
 
     final response = await _dio.post(ApiEndpoints.initiatePayment, data: body);
@@ -74,5 +75,19 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       return (response.data['status'] ?? 'PENDING') as String;
     }
     throw Exception('Falha ao consultar status do pagamento');
+  }
+
+  @override
+  Future<void> simulatePaymentApproval(String externalId) async {
+    final response = await _dio.post(
+      ApiEndpoints.paymentWebhook,
+      data: {
+        'externalId': externalId,
+        'status': 'APPROVED',
+      },
+    );
+    if (response.statusCode != 200 && response.statusCode != 201) {
+      throw Exception('Falha ao simular aprovação do pagamento');
+    }
   }
 }

@@ -10,4 +10,5 @@ abstract class OrderRepository {
     Map<String, dynamic>? cardData,
   });
   Future<String> getPaymentStatus(String paymentId);
+  Future<void> simulatePaymentApproval(String externalId);
 }

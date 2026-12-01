@@ -92,11 +92,13 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     try {
       Map<String, dynamic>? cardData;
       if (_selectedMethod == 'CREDIT_CARD') {
+        final rawNumber = _cardNumberController.text.replaceAll(' ', '');
+        final last4 = rawNumber.length >= 4
+            ? rawNumber.substring(rawNumber.length - 4)
+            : rawNumber;
         cardData = {
-          'number': _cardNumberController.text.replaceAll(' ', ''),
           'holderName': _cardHolderController.text,
-          'expiry': _cardExpiryController.text,
-          'cvv': _cardCvvController.text,
+          'numberLast4': last4,
         };
       }
 
@@ -114,7 +116,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       if (result.status == 'APPROVED' || result.status == 'PAID') {
         _showSuccessDialog();
       } else {
-        _startStatusPolling(result.paymentId);
+        _startStatusPolling(widget.orderId);
       }
     } catch (e) {
       if (mounted) {
@@ -455,6 +457,42 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                       },
                     ),
                   ],
+                ),
+              ),
+            ],
+            if (result.externalId.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: AppButton(
+                  text: 'Simular Aprovação (Sandbox)',
+                  icon: LucideIcons.checkCircle2,
+                  backgroundColor: AppColors.success,
+                  isLoading: _isProcessing,
+                  onPressed: () async {
+                    setState(() => _isProcessing = true);
+                    try {
+                      await ref.read(simulatePaymentUseCaseProvider)(result.externalId);
+                      _statusPollingTimer?.cancel();
+                      if (mounted) {
+                        setState(() {
+                          _paymentStatus = 'APPROVED';
+                          _isProcessing = false;
+                        });
+                        _showSuccessDialog();
+                      }
+                    } catch (e) {
+                      if (mounted) {
+                        setState(() => _isProcessing = false);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Erro ao simular aprovação: $e'),
+                            backgroundColor: AppColors.error,
+                          ),
+                        );
+                      }
+                    }
+                  },
                 ),
               ),
             ],

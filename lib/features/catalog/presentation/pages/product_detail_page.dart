@@ -25,15 +25,42 @@ class ProductDetailPage extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Detalhes do Produto'),
         actions: [
-          IconButton(
-            icon: const Icon(LucideIcons.shoppingCart),
-            onPressed: () {
-              if (authState.isAuthenticated) {
-                context.push('/cart');
-              } else {
-                context.push('/login');
-              }
-            },
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              IconButton(
+                icon: const Icon(LucideIcons.shoppingCart),
+                onPressed: () {
+                  if (authState.isAuthenticated) {
+                    context.push('/cart');
+                  } else {
+                    context.push('/login');
+                  }
+                },
+              ),
+              if ((cartState.cart?.itemCount ?? 0) > 0)
+                Positioned(
+                  right: 8,
+                  top: 8,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFFBBF24),
+                      shape: BoxShape.circle,
+                    ),
+                    constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                    child: Text(
+                      '${cartState.cart!.itemCount}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ],
       ),
@@ -205,12 +232,13 @@ class ProductDetailPage extends ConsumerWidget {
 
                 if (context.mounted) {
                   if (success) {
+                    final router = GoRouter.of(context);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('${product.name} adicionado ao carrinho!'),
                         action: SnackBarAction(
                           label: 'Ver Carrinho',
-                          onPressed: () => context.push('/cart'),
+                          onPressed: () => router.push('/cart'),
                         ),
                       ),
                     );

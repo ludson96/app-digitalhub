@@ -28,4 +28,8 @@ class OrderRepositoryImpl implements OrderRepository {
 
   @override
   Future<String> getPaymentStatus(String paymentId) => _remoteDataSource.getPaymentStatus(paymentId);
+
+  @override
+  Future<void> simulatePaymentApproval(String externalId) =>
+      _remoteDataSource.simulatePaymentApproval(externalId);
 }

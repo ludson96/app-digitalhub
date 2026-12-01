@@ -38,6 +38,7 @@ class OrderEntity {
 
 class PaymentInitiationResult {
   final String paymentId;
+  final String externalId;
   final String orderId;
   final String status;
   final String method;
@@ -47,6 +48,7 @@ class PaymentInitiationResult {
 
   const PaymentInitiationResult({
     required this.paymentId,
+    required this.externalId,
     required this.orderId,
     required this.status,
     required this.method,

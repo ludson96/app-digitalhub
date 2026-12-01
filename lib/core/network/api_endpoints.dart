@@ -24,8 +24,9 @@ class ApiEndpoints {
   static String orderById(String id) => '/orders/$id';
 
   // Payments
-  static const String initiatePayment = '/payments/initiate';
-  static String paymentStatus(String id) => '/payments/$id/status';
+  static const String initiatePayment = '/payments';
+  static String paymentStatus(String orderId) => '/payments/order/$orderId/status';
+  static const String paymentWebhook = '/payments/webhook';
 
   // Downloads
   static const String myDownloads = '/downloads/my-products';
