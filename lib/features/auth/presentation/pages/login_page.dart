@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../../core/widgets/digitalhub_logo.dart';
 import '../providers/auth_provider.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
@@ -53,7 +54,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(LucideIcons.package2, size: 56, color: AppColors.primary),
+                  const Center(child: DigitalHubLogo(size: 56, showText: false)),
                   const SizedBox(height: 16),
                   const Text(
                     'Entrar no DigitalHub',
