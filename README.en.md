@@ -37,6 +37,8 @@ The project is structured following **Clean Architecture** principles combined w
 
 ### Web Version
 
+> Web version repository: [teste-tecnico-juntosefaz](https://github.com/ludson96/teste-tecnico-juntosefaz)
+
 <img src="images/preview-web.gif" alt="Web App Demo" />
 
 ## 🌐 Application Deploy / Live Demo

@@ -37,6 +37,8 @@ O projeto foi estruturado seguindo os princípios de **Clean Architecture** comb
 
 ### Versão Web
 
+> Repositório da versão Web: [teste-tecnico-juntosefaz](https://github.com/ludson96/teste-tecnico-juntosefaz)
+
 <img src="images/preview-web.gif" alt="Demonstração do App Web" />
 
 ## 🌐 Deploy da Aplicação / Demonstração Online
